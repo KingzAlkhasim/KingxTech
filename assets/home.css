@@ -148,6 +148,7 @@
 .h-hero .wrap{z-index:2}
 .fx-drift{transform-origin:70% 50%}
 .dm{fill:rgba(120,100,255,.08);stroke:rgba(150,140,255,.28);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:rotate(45deg)}
+.dm.d5{fill:rgba(120,100,255,.1);stroke:rgba(150,140,255,.4)}
 .dt{fill:#a5b4ff;opacity:.7}
 .h-lead{color:#b8b6ee}
 .vi{color:#7f74ff}
@@ -160,7 +161,7 @@
 .fx-drift{animation:fxd 18s ease-in-out infinite alternate}
 @keyframes fxd{from{transform:translate(0,0) scale(1);opacity:.9}to{transform:translate(-26px,18px) scale(1.04);opacity:1}}
 .dm{animation:dmf 9s ease-in-out infinite}
-.dm.d2{animation-duration:12s;animation-delay:-3s}.dm.d3{animation-duration:10s;animation-delay:-6s}.dm.d4{animation-duration:7s;animation-delay:-2s}
+.dm.d2{animation-duration:12s;animation-delay:-3s}.dm.d3{animation-duration:10s;animation-delay:-6s}.dm.d4{animation-duration:7s;animation-delay:-2s}.dm.d5{animation-duration:14s;animation-delay:-5s}
 @keyframes dmf{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(60deg) translate(0,-18px)}}
 .dt{animation:dtp 4s ease-in-out infinite}.dt.t2{animation-delay:-1.3s}.dt.t3{animation-delay:-2.6s}
 @keyframes dtp{0%,100%{opacity:.25}50%{opacity:.95}}
