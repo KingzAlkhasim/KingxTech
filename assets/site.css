@@ -22,10 +22,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .links a:hover,.links a.on{color:var(--text);background:rgba(255,255,255,.05)}
 .cta{display:none;gap:8px}
 .burger{background:none;border:1px solid var(--line);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
-.mnav{display:none;padding:10px 20px 20px;background:rgba(9,9,11,.97);border-bottom:1px solid var(--line)}
-.mnav.open{display:block}.mnav a{display:block;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--mist)}
-.mnav .btn{margin-top:14px;width:100%}
-@media(min-width:900px){.links,.cta{display:flex}.burger{display:none}.mnav{display:none!important}}
+/* mobile menu: a full sheet under the header. Big links first, small ones as tiles, sign in / get started at the bottom */
+.nav.open{background:var(--bg);border-color:var(--line)}
+html.nav-open{overflow:hidden}
+.mnav{display:none;position:fixed;inset:66px 0 0 0;z-index:49;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 100% 0,rgba(139,92,246,.22),transparent 60%),radial-gradient(90% 50% at 0 100%,rgba(56,189,248,.12),transparent 60%),var(--bg);grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.mnav.open{display:grid;animation:mnav-in .22s ease-out}
+@keyframes mnav-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mnav.open{animation:none}}
+.mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;color:var(--text);border:0}
+.mnav a:nth-child(-n+4){grid-column:1/-1;font-family:var(--fd);font-weight:600;font-size:28px;letter-spacing:-.025em;padding:14px 2px;border-bottom:1px solid var(--line)}
+.mnav a:nth-child(-n+4)::after{content:"\2192";font-family:var(--fb);font-size:20px;color:var(--dim)}
+.mnav a:nth-child(n+5):nth-child(-n+8){font-size:15px;padding:0 16px;border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.03);color:var(--mist)}
+.mnav a:nth-child(5){margin-top:14px}.mnav a:nth-child(6){margin-top:14px}
+.mnav a:nth-child(9){justify-content:center;margin-top:22px;border:1px solid var(--line2);border-radius:999px;color:var(--text);font-weight:500}
+.mnav .btn{margin:22px 0 0;width:auto;justify-content:center;border-radius:999px}
+.mnav::after{content:"Free during the public beta. Made in Kaduna, Nigeria.";grid-column:1/-1;margin-top:18px;font-size:13px;color:var(--dim);text-align:center}
+@media(min-width:900px){.links,.cta{display:flex}.burger{display:none}.mnav{display:none!important}html.nav-open{overflow:auto}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
