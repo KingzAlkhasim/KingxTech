@@ -2,7 +2,7 @@
    No blur, no backdrop filters, no endless animations: it has to load fast on cheap phones. */
 @font-face{font-family:"Schibsted Grotesk";src:url(/assets/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 :root{color-scheme:light;
-  --bg:#F7F8FF; --band:#EDE9FE; --band-grad:linear-gradient(135deg,#DBEAFE 0%,#EDE9FE 55%,#FCE7F3 100%);
+  --bg:#EFF2FF; --band:#EDE9FE; --band-grad:linear-gradient(135deg,#DBEAFE 0%,#EDE9FE 55%,#FCE7F3 100%);
   --surface:#FFFFFF; --ink:#0F1229; --soft:#3B3F5C; --line:#DCE1F5;
   --accent:#2563EB; --accent-ink:#FFFFFF; --ok:#1F8F5F;
   --win:#FFFFFF; --win-ink:#0F1229; --win-dim:#4B5380;
@@ -99,9 +99,9 @@ html.nav-open{overflow:hidden}
 .m-g[open] summary::after{transform:rotate(-135deg)}
 .m-g div{display:grid;padding:0 0 12px 12px}
 .mnav .m-g a{font-size:18px;font-weight:500;color:var(--soft);padding:11px 2px;border-bottom:0}
-.m-theme{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 2px 4px;color:var(--soft);font-size:16px}
+.m-theme{padding:20px 0 4px}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--soft);font:600 15px/1 var(--sans);padding:10px 14px;border-radius:9px;cursor:pointer}
+.seg{display:flex;width:100%}.seg button{flex:1;display:grid;place-items:center;border:0;background:transparent;color:var(--soft);padding:12px 0;border-radius:9px;cursor:pointer}.seg svg{width:22px;height:22px}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 @media(min-width:960px){.links,.cta{display:flex}.burger,.mnav,.mnav.open{display:none}html.nav-open{overflow:auto}}
 
@@ -151,8 +151,8 @@ html.nav-open{overflow:hidden}
 /* Sections */
 section{content-visibility:auto;contain-intrinsic-size:auto 640px}
 .hero{content-visibility:visible}
-.sec{padding:64px 0}
-@media(min-width:960px){.sec{padding:96px 0}}
+.sec{background:var(--bg);padding:64px 0 92px}
+@media(min-width:960px){.sec{padding:96px 0 124px}}
 h2{margin:0 0 14px;font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.06;font-weight:670;letter-spacing:-.03em;max-width:18ch}
 .sub{margin:0 0 36px;color:var(--soft);font-size:1.1rem;max-width:36em}
 h3{margin:0 0 6px;font-size:1.2rem;font-weight:640;letter-spacing:-.015em}
@@ -215,7 +215,7 @@ details p{margin:0 0 22px;color:var(--soft);max-width:40em}
 @media(min-width:900px){.faq-grid{grid-template-columns:.8fr 1.2fr;gap:64px}}
 
 /* Closing band + footer */
-.end{background:var(--band-grad);color:var(--hero-ink);padding:72px 0;text-align:left}
+.end{background:var(--band-grad);color:var(--hero-ink);padding:72px 0 100px;text-align:left}
 .end h2{max-width:16ch}
 .end p{margin:0 0 26px;opacity:.86;max-width:30em}
 .end .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -232,6 +232,11 @@ footer .col a:hover{text-decoration:underline}
 .soc a{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid color-mix(in srgb,var(--foot-ink) 22%,transparent);color:var(--foot-ink)}
 .soc svg{width:18px;height:18px}
 .legal{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--foot-ink) 16%,transparent);display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--foot-dim)}
-.legal a{color:var(--foot-dim)}
+.legal a{color:var(--foot-dim);text-decoration:none}
+.legal a:hover{color:var(--foot-ink);text-decoration:underline}
 @media(min-width:800px){.fg{grid-template-columns:1.2fr 1.8fr}.cols{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Rounded edge where one section slides over the one before it */
+.sec,.end,footer{position:relative;margin-top:-28px;border-radius:28px 28px 0 0}
+@media(min-width:960px){.sec,.end,footer{margin-top:-40px;border-radius:40px 40px 0 0}}
