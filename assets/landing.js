@@ -9,7 +9,8 @@
 // Theme switch: Light, Dark or Auto (follows the phone). Saved on this device only.
 (function(){
   var root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
-  function saved(){try{var t=localStorage.getItem("kx-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return"auto"}}
+  function cookie(){var m=document.cookie.match(/(?:^|;\s*)kx-theme=([a-z]+)/);return m?m[1]:""}
+  function saved(){var c=cookie();if(c==="light"||c==="dark"||c==="auto")return c;try{var t=localStorage.getItem("kx-theme");return t==="light"||t==="dark"?t:"auto"}catch(e){return"auto"}}
   function dark(){var s=saved();return s==="dark"||(s==="auto"&&mq.matches)}
   function paint(){
     var s=saved();
@@ -18,7 +19,10 @@
     var bar=dark()?"#141B3A":"#EDE9FE";
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",bar)});
   }
-  function set(s){try{if(s==="auto")localStorage.removeItem("kx-theme");else localStorage.setItem("kx-theme",s)}catch(e){}paint()}
+  function set(s){
+    // One cookie on .kingxtech.name.ng so the app (sign-in, dashboard) shows the same theme.
+    try{if(/(^|\.)kingxtech\.name\.ng$/.test(location.hostname))document.cookie="kx-theme="+s+"; Domain=.kingxtech.name.ng; Path=/; Max-Age=31536000; SameSite=Lax; Secure"}catch(e){}
+    try{if(s==="auto")localStorage.removeItem("kx-theme");else localStorage.setItem("kx-theme",s)}catch(e){}paint()}
   document.querySelectorAll("[data-theme-set]").forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-theme-set"))})});
   document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.addEventListener("click",function(){set(dark()?"light":"dark")})});
   mq.addEventListener("change",paint);paint();
