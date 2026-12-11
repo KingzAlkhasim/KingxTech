@@ -60,11 +60,14 @@ html.nav-open{overflow:hidden}
 @media(min-width:960px){.hero h1{max-width:15ch}}
 .lead{margin:0 0 26px;font-size:clamp(1.05rem,2.6vw,1.25rem);line-height:1.5;color:var(--hero-ink);opacity:.86;max-width:34em}
 .idea{display:flex;flex-direction:column;gap:10px;max-width:560px}
-.idea-box{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:16px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:8px}
-.idea-box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 17px/1.3 var(--sans);padding:14px 0;outline:0}
-.idea-box input::placeholder{color:var(--soft);opacity:.8}
-.idea-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.idea-box .btn{min-height:48px;white-space:nowrap;padding:0 18px}
+.idea-box{background:linear-gradient(135deg,#141B3A,#1E1B4B 70%,#2A1F5C);border:1px solid #2E3568;border-radius:28px;padding:16px 16px 16px 20px;color:#EAF0FF}
+.idea-label{display:block;font:500 15px/1.2 var(--sans);color:#C3CBEA;margin:0 0 12px 4px}
+.idea-row{display:flex;align-items:center;gap:8px;background:#080C1A;border:1px solid #3A3F86;border-radius:999px;padding:6px 6px 6px 20px}
+.idea-row:focus-within{border-color:#60A5FA;box-shadow:0 0 0 3px rgba(96,165,250,.3)}
+.idea-box input{flex:1;min-width:0;border:0;background:transparent;color:#EAF0FF;font:500 17px/1.3 var(--sans);padding:12px 0;outline:0}
+.idea-box input::placeholder{color:#8F9BC8}
+.send{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#D946C6,#8B5CF6 50%,#00A3FF);display:grid;place-items:center}
+.send:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
 .chip{border:1.5px solid color-mix(in srgb,var(--hero-ink) 28%,transparent);background:transparent;color:var(--hero-ink);border-radius:999px;padding:7px 14px;font:500 14.5px/1 var(--sans);cursor:pointer}
 .chip:hover{background:color-mix(in srgb,var(--hero-ink) 10%,transparent)}
