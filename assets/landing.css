@@ -127,8 +127,8 @@ html.nav-open{overflow:hidden}
 .hero-grid{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
 .hero-grid>*{min-width:0}
 .hero-win{margin:30px auto 0;max-width:660px;text-align:left}
-.shot{margin:0 auto 64px;max-width:300px;text-align:center}
-.shot img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(20,24,60,.35)}
+.shot{margin:0 auto 64px;max-width:270px;text-align:center}
+.shot img,.shot video{display:block;width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(20,24,60,.35)}
 .shot figcaption{margin-top:12px;font-size:13.5px;color:var(--soft)}
 @media(min-width:960px){.hero{padding-top:88px}}
 .hero-text{padding-bottom:0}
