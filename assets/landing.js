@@ -40,3 +40,5 @@
   document.addEventListener("click",function(){closeAll()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 })();
+
+;(function(){var v=document.getElementById("demo");if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.setAttribute("controls","")}})();
